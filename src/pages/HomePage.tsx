@@ -11,7 +11,7 @@ import { SignatureProject } from '../sections/home/SignatureProject';
 import { BeforeAfterSection } from '../sections/BeforeAfterSection';
 import { CollectionScroller } from '../sections/home/CollectionScroller';
 import { ServicesMarquee } from '../sections/home/ServicesMarquee';
-import { ProcessSection } from '../sections/ProcessSection';
+import { ProcessModel3D } from '../sections/home/ProcessModel3D';
 import { WhySection } from '../sections/WhySection';
 import { EstimatorTeaser } from '../sections/EstimatorTeaser';
 import { TestimonialsSection } from '../sections/TestimonialsSection';
@@ -39,7 +39,7 @@ export default function HomePage() {
       <SignatureProject />
       <BeforeAfterSection />
       <CollectionScroller />
-      <ProcessSection />
+      <ProcessModel3D />
       <WhySection />
       <EstimatorTeaser />
       <TestimonialsSection />

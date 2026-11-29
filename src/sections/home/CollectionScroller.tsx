@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, PROJECT_CATEGORIES, projectPath, type ProjectCategory } from '../../data/projects';
 import { Picture } from '../../components/ui/Picture';
+import { Tilt3D } from '../../components/ui/Tilt3D';
 import { cn } from '../../utils/cn';
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -95,6 +96,7 @@ export function CollectionScroller() {
             return (
               <li key={p.slug} className={cn('shrink-0 snap-start', pinned ? (tall ? 'w-[34vw] max-w-[560px]' : 'w-[26vw] max-w-[430px]') : 'w-[78vw] sm:w-[46vw]')}>
                 <Link to={projectPath(p.slug)} className="group block" data-cursor="view">
+                  <Tilt3D>
                   <div className="overflow-hidden">
                     <div className="transition-transform duration-[1.2s] ease-studio group-hover:scale-[1.05]">
                       <Picture
@@ -106,6 +108,7 @@ export function CollectionScroller() {
                       />
                     </div>
                   </div>
+                  </Tilt3D>
                   <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
                     <h3 className="font-display text-[clamp(1.3rem,1rem+0.8vw,1.75rem)] leading-tight transition-colors group-hover:text-accent-ink">{p.title}</h3>
                     <span className="font-mono text-label text-muted">{String(PROJECTS.indexOf(p) + 1).padStart(2, '0')}</span>
