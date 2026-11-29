@@ -8,6 +8,12 @@
       "port": 5173
     },
     {
+      "name": "metaspaces-pages-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "preview", "--base", "/metaspacesnew/", "--port", "4174", "--strictPort"],
+      "port": 4174
+    },
+    {
       "name": "metaspaces-preview",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "preview", "--", "--port", "4173", "--strictPort"],

@@ -5,6 +5,7 @@ import { TESTIMONIALS, VIDEO_TESTIMONIALS } from '../data/content';
 import { SITE } from '../config/site';
 import { breadcrumbSchema } from '../utils/seo';
 import { bestUrl } from '../data/images';
+import { asset } from '../utils/paths';
 import { PageHero } from '../sections/PageHero';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal } from '../components/ui/Reveal';
@@ -71,8 +72,8 @@ export default function TestimonialsPage() {
                   className="aspect-[9/16] w-full bg-black object-cover"
                   aria-label={v.title}
                 >
-                  <source src={v.src} type="video/mp4" />
-                  Your browser does not support embedded video. <a href={v.src}>Download the video</a>.
+                  <source src={asset(v.src)} type="video/mp4" />
+                  Your browser does not support embedded video. <a href={asset(v.src)}>Download the video</a>.
                 </video>
               </Reveal>
             ))}

@@ -5,12 +5,13 @@ import { HelmetProvider } from 'react-helmet-async';
 import { AppRoutes } from './routes';
 import { captureAttribution } from './utils/attribution';
 import { initAnalytics, initLinkTracking } from './services/analytics';
+import { ROUTER_BASENAME } from './utils/paths';
 import './styles/global.css';
 
 const app = (
   <StrictMode>
     <HelmetProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={ROUTER_BASENAME}>
         <AppRoutes />
       </BrowserRouter>
     </HelmetProvider>

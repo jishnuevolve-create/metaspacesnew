@@ -21,6 +21,7 @@ import { Button } from '../ui/Button';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { Field, describedBy } from './Field';
 import { cn } from '../../utils/cn';
+import { ENV } from '../../config/env';
 
 type FieldName = 'email' | 'propertyType' | 'configuration' | 'service' | 'contactTime' | 'message';
 
@@ -125,10 +126,21 @@ export function LeadForm({
             className={cn('rounded-[4px] border p-8', dark ? 'border-canvas/20 bg-canvas/5' : 'border-line bg-white/70')}
           >
             <CheckCircle2 className="h-9 w-9 text-accent" aria-hidden />
-            <h3 className={cn('mt-4 text-display-sm', dark && 'text-canvas')}>Thank you — your enquiry is with our design team.</h3>
-            <p className={cn('mt-3 text-[15px] leading-relaxed', dark ? 'text-canvas/75' : 'text-muted')}>
-              We'll respond within one business day. If you'd like to talk sooner, message us on WhatsApp.
-            </p>
+            {ENV.previewMode ? (
+              <>
+                <h3 className={cn('mt-4 text-display-sm', dark && 'text-canvas')}>Preview site — this enquiry was not sent.</h3>
+                <p className={cn('mt-3 text-[15px] leading-relaxed', dark ? 'text-canvas/75' : 'text-muted')}>
+                  This copy of the website has no server, so forms don't submit here. On metaspaces.in this enquiry goes straight to the design team.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className={cn('mt-4 text-display-sm', dark && 'text-canvas')}>Thank you — your enquiry is with our design team.</h3>
+                <p className={cn('mt-3 text-[15px] leading-relaxed', dark ? 'text-canvas/75' : 'text-muted')}>
+                  We'll respond within one business day. If you'd like to talk sooner, message us on WhatsApp.
+                </p>
+              </>
+            )}
             <a href={waLink} target="_blank" rel="noopener noreferrer" data-placement={`${source}-success`} className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-accent-ink underline-offset-4 hover:underline [.on-dark_&]:text-accent-soft">
               <WhatsAppIcon className="h-4 w-4" /> Continue on WhatsApp
             </a>

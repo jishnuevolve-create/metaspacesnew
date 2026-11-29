@@ -39,7 +39,8 @@ const outFile = (route) => (route === '/' ? 'index.html' : route.replace(/^\//, 
 async function main() {
   const template = await readFile(path.join(DIST, 'index.html'), 'utf8');
   const manifest = JSON.parse(await readFile(path.join(DIST, '.vite', 'manifest.json'), 'utf8'));
-  const { render, prerenderRoutes, buildEstimatorLabels } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
+  const { render, prerenderRoutes, buildEstimatorLabels, buildInfo } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
+  const BASE = buildInfo.base; // "/" or e.g. "/metaspacesnew/"
   const routes = prerenderRoutes();
   const entryKey = 'index.html';
   const alreadyLoaded = collectImports(manifest, entryKey);
@@ -50,12 +51,12 @@ async function main() {
     const pageKey = pageSourceFor(route);
     const preload = [...collectImports(manifest, pageKey)]
       .filter((k) => !alreadyLoaded.has(k) && manifest[k]?.file)
-      .map((k) => `<link rel="modulepreload" crossorigin href="/${manifest[k].file}">`)
+      .map((k) => `<link rel="modulepreload" crossorigin href="${BASE}${manifest[k].file}">`)
       .join('\n    ');
     const css = [...collectImports(manifest, pageKey)]
       .flatMap((k) => manifest[k]?.css || [])
       .filter((c) => !template.includes(c))
-      .map((c) => `<link rel="stylesheet" crossorigin href="/${c}">`)
+      .map((c) => `<link rel="stylesheet" crossorigin href="${BASE}${c}">`)
       .join('\n    ');
     const page = template
       .replace('<!--app-head-->', [head, preload, css].filter(Boolean).join('\n    '))
@@ -75,6 +76,13 @@ ${routes
 </urlset>
 `;
   await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
+  if (buildInfo.noindex) {
+    // Preview copy: keep it out of search engines so it never competes with metaspaces.in.
+    await writeFile(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+    await rm(path.join(DIST, 'sitemap.xml'), { force: true });
+  }
+  // GitHub Pages: serve files as-is (no Jekyll processing).
+  await writeFile(path.join(DIST, '.nojekyll'), '');
   await mkdir(path.join(DIST, 'api'), { recursive: true });
   await writeFile(path.join(DIST, 'api', 'estimator-labels.json'), JSON.stringify(buildEstimatorLabels(), null, 2));
   await rm(SSR, { recursive: true, force: true });

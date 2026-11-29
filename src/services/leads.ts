@@ -31,7 +31,12 @@ export interface SubmitLeadOptions {
  * `emailed` is set for estimate enquiries: false means the lead was stored but the
  * customer copy of the estimate could not be emailed.
  */
-export async function submitLead(fields: LeadFields, opts: SubmitLeadOptions): Promise<{ id: string; emailed?: boolean }> {
+export async function submitLead(fields: LeadFields, opts: SubmitLeadOptions): Promise<{ id: string; emailed?: boolean; preview?: boolean }> {
+  // Static preview hosting has no server: nothing is sent, and callers say so in the UI.
+  if (ENV.previewMode) {
+    await new Promise((r) => setTimeout(r, 600));
+    return { id: 'preview', emailed: false, preview: true };
+  }
   const payload: LeadPayload = {
     ...fields,
     email: fields.email || '',

@@ -5,6 +5,7 @@ import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { ContactDock } from '../components/layout/ContactDock';
 import { trackPageView } from '../services/analytics';
+import { ENV } from '../config/env';
 
 export function RootLayout() {
   const { pathname, hash } = useLocation();
@@ -28,6 +29,11 @@ export function RootLayout() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {ENV.previewMode && (
+        <p className="bg-ink px-4 py-2 text-center text-[12.5px] text-canvas">
+          Preview of the new Metaspaces website. Forms don't send from this copy — visit metaspaces.in to contact us.
+        </p>
+      )}
       <Header />
       <motion.main
         id="main"

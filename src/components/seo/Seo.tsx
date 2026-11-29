@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { SITE } from '../../config/site';
 import { absoluteUrl } from '../../utils/seo';
+import { ENV } from '../../config/env';
 
 interface SeoProps {
   title: string;
@@ -22,7 +23,7 @@ export function Seo({ title, description, path, image = '/images/og-default.jpg'
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+      <meta name="robots" content={noindex || ENV.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
       <link rel="canonical" href={url} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={SITE.name} />

@@ -4,6 +4,11 @@ import { StaticRouter } from 'react-router-dom/server';
 import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { Writable } from 'node:stream';
 import { AppRoutes, prerenderRoutes } from './routes';
+import { BASE, ROUTER_BASENAME } from './utils/paths';
+import { ENV } from './config/env';
+
+/** Build settings the prerender script needs (base path, preview flags). */
+export const buildInfo = { base: BASE, noindex: ENV.noindex };
 
 export { prerenderRoutes };
 export { buildEstimatorLabels } from './config/estimatorLabels';
@@ -11,7 +16,7 @@ export { buildEstimatorLabels } from './config/estimatorLabels';
 const tree = (url: string, context: { helmet?: HelmetServerState }) => (
   <StrictMode>
     <HelmetProvider context={context}>
-      <StaticRouter location={url}>
+      <StaticRouter basename={ROUTER_BASENAME} location={ROUTER_BASENAME + url}>
         <AppRoutes />
       </StaticRouter>
     </HelmetProvider>

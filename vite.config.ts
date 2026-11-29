@@ -5,7 +5,8 @@ import { devLeadApi } from './scripts/dev-lead-api';
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), devLeadApi()],
-  base: '/',
+  // "/" for metaspaces.in; e.g. BASE_PATH=/metaspacesnew/ for the GitHub Pages preview.
+  base: process.env.BASE_PATH || '/',
   build: {
     target: 'es2020',
     cssCodeSplit: true,

@@ -1,0 +1,49 @@
+# Builds a PREVIEW of the site for GitHub Pages on every push to main and
+# publishes it to the gh-pages branch:
+#   https://jishnuevolve-create.github.io/metaspacesnew/
+# The preview lives in a sub-folder, has no PHP (forms show "not sent"), and is
+# noindexed. The production build for Hostinger is `npm run build` (see docs/DEPLOYMENT.md).
+name: Deploy preview to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Build preview
+        run: npm run build
+        env:
+          BASE_PATH: /metaspacesnew/
+          VITE_SITE_URL: https://jishnuevolve-create.github.io/metaspacesnew
+          VITE_PREVIEW_MODE: 'true'
+          VITE_NOINDEX: 'true'
+
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
