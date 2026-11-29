@@ -126,11 +126,3 @@ export const PROJECTS: Project[] = [
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const projectPath = (slug: string) => `/projects/${slug}.html`;
-
-/** Before & after pairs from the old site (index + projects page). */
-export const BEFORE_AFTER = [
-  { id: 'study', label: 'Living space', before: 'before-room', after: 'after-room', alt: 'Bare apartment room before and the finished study wall after Metaspaces interior design' },
-  { id: 'kitchen', label: 'Modular kitchen', before: 'ba-kitchen-before', after: 'ba-kitchen-after', alt: 'Modular kitchen before and after interior by Metaspaces' },
-  { id: 'bedroom', label: 'Bedroom', before: 'ba-bedroom-before', after: 'ba-bedroom-after', alt: 'Bedroom before and after interior by Metaspaces' },
-  { id: 'living', label: 'Living space', before: 'ba-living-before', after: 'ba-living-after', alt: 'Living space before and after interior by Metaspaces' },
-] as const satisfies readonly { id: string; label: string; before: ImageKey; after: ImageKey; alt: string }[];

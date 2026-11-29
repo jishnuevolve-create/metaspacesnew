@@ -3,7 +3,6 @@ import { PAGES } from '../data/pages';
 import { breadcrumbSchema } from '../utils/seo';
 import { PageHero } from '../sections/PageHero';
 import { PortfolioGrid } from '../sections/PortfolioGrid';
-import { BeforeAfterSection } from '../sections/BeforeAfterSection';
 import { FinalCta } from '../sections/FinalCta';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: PAGES.projects.path }];
@@ -29,7 +28,6 @@ export default function ProjectsPage() {
           <PortfolioGrid />
         </div>
       </section>
-      <BeforeAfterSection title="Before & after" />
       <FinalCta source="projects" title="Book a free consultation with Metaspaces" intro="Share your home details and our design expert will follow up with ideas, space planning and a transparent estimate — no obligation." />
     </>
   );
