@@ -1,0 +1,396 @@
+{
+  "hero-kitchen": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2400
+    ],
+    "color": "#585858"
+  },
+  "hero-living": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2400
+    ],
+    "color": "#988878"
+  },
+  "hero-bedroom-mural": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2400
+    ],
+    "color": "#f8f8f8"
+  },
+  "hero-bedroom-walnut": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2400
+    ],
+    "color": "#b89888"
+  },
+  "kitchen-blush-island": {
+    "width": 1100,
+    "height": 688,
+    "widths": [
+      480,
+      768,
+      1080,
+      1100
+    ],
+    "color": "#b89888"
+  },
+  "kitchen-sage-lshape": {
+    "width": 1100,
+    "height": 742,
+    "widths": [
+      480,
+      768,
+      1080,
+      1100
+    ],
+    "color": "#c8b8a8"
+  },
+  "kitchen-plum-island": {
+    "width": 1000,
+    "height": 1500,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#c8b8b8"
+  },
+  "wardrobe-sliding-chevron": {
+    "width": 960,
+    "height": 600,
+    "widths": [
+      480,
+      768,
+      960
+    ],
+    "color": "#483828"
+  },
+  "wardrobe-glass-display": {
+    "width": 1000,
+    "height": 1500,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#988878"
+  },
+  "living-tv-wall": {
+    "width": 960,
+    "height": 600,
+    "widths": [
+      480,
+      768,
+      960
+    ],
+    "color": "#583828"
+  },
+  "living-feature-wall": {
+    "width": 960,
+    "height": 1200,
+    "widths": [
+      480,
+      768,
+      960
+    ],
+    "color": "#c8b8b8"
+  },
+  "bedroom-quilted": {
+    "width": 960,
+    "height": 600,
+    "widths": [
+      480,
+      768,
+      960
+    ],
+    "color": "#d8b898"
+  },
+  "bedroom-chandelier": {
+    "width": 1200,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1080,
+      1200
+    ],
+    "color": "#685848"
+  },
+  "home-living-dining": {
+    "width": 960,
+    "height": 600,
+    "widths": [
+      480,
+      768,
+      960
+    ],
+    "color": "#c8a888"
+  },
+  "ceiling-chandelier-living": {
+    "width": 1100,
+    "height": 688,
+    "widths": [
+      480,
+      768,
+      1080,
+      1100
+    ],
+    "color": "#d8b8a8"
+  },
+  "units-arch-breakfast": {
+    "width": 960,
+    "height": 600,
+    "widths": [
+      480,
+      768,
+      960
+    ],
+    "color": "#685848"
+  },
+  "before-room": {
+    "width": 1101,
+    "height": 1300,
+    "widths": [
+      480,
+      768,
+      1080,
+      1101
+    ],
+    "color": "#c8b8a8"
+  },
+  "after-room": {
+    "width": 1101,
+    "height": 1300,
+    "widths": [
+      480,
+      768,
+      1080,
+      1101
+    ],
+    "color": "#f8f8f8"
+  },
+  "studio-storefront": {
+    "width": 1366,
+    "height": 1500,
+    "widths": [
+      480,
+      768,
+      1080,
+      1366
+    ],
+    "color": "#080808"
+  },
+  "project-01": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#080808"
+  },
+  "project-02": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#e8c8a8"
+  },
+  "project-03": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#f8f8f8"
+  },
+  "project-04": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#c8a878"
+  },
+  "project-05": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#585838"
+  },
+  "project-06": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#987858"
+  },
+  "project-07": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#584828"
+  },
+  "project-08": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#c8a888"
+  },
+  "project-09": {
+    "width": 1000,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1000
+    ],
+    "color": "#a8a898"
+  },
+  "ba-kitchen-before": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      480,
+      600
+    ],
+    "color": "#b8a898"
+  },
+  "ba-kitchen-after": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      480,
+      600
+    ],
+    "color": "#c8b8a8"
+  },
+  "ba-kitchen": {
+    "width": 1200,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1080,
+      1200
+    ],
+    "color": "#c8b8a8"
+  },
+  "ba-bedroom-before": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      480,
+      600
+    ],
+    "color": "#b8a898"
+  },
+  "ba-bedroom-after": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      480,
+      600
+    ],
+    "color": "#c8a898"
+  },
+  "ba-bedroom": {
+    "width": 1200,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1080,
+      1200
+    ],
+    "color": "#b8a898"
+  },
+  "ba-living-before": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      480,
+      600
+    ],
+    "color": "#c8b8a8"
+  },
+  "ba-living-after": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      480,
+      600
+    ],
+    "color": "#f8f8f8"
+  },
+  "ba-living": {
+    "width": 1200,
+    "height": 750,
+    "widths": [
+      480,
+      768,
+      1080,
+      1200
+    ],
+    "color": "#c8b8a8"
+  },
+  "__logo": {
+    "width": 480,
+    "height": 107,
+    "widths": [
+      480
+    ],
+    "color": "#f7f5f0"
+  }
+}

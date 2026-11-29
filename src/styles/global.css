@@ -1,0 +1,85 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    @apply font-display font-medium text-ink;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--c-accent-soft); color: var(--c-ink); }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  img, video { max-width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: theme('maxWidth.shell');
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section { padding-block: var(--section-y); }
+
+  /* Architect's drawing label — the site's signature annotation style */
+  .label {
+    @apply font-mono text-label uppercase text-muted;
+  }
+  .label-accent { @apply font-mono text-label uppercase text-accent-ink; }
+
+  .rule { border-top: 1px solid var(--c-line); }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-studio);
+  }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+  .field-input {
+    @apply w-full rounded-[3px] border border-line bg-white/70 px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors;
+  }
+  .field-input:hover { border-color: var(--c-line-strong); }
+  .field-input:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(167, 101, 67, 0.18); }
+  .field-input[aria-invalid='true'] { border-color: #b3261e; }
+  .on-dark .field-input { @apply border-white/20 bg-white/[0.06] text-canvas placeholder:text-canvas/50; }
+
+  /* Crop marks around signature imagery */
+  .crop-marks { position: relative; }
+  .crop-marks::before, .crop-marks::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .crop-marks::before { top: -10px; left: -10px; border-top: 1px solid var(--c-ink); border-left: 1px solid var(--c-ink); }
+  .crop-marks::after { bottom: -10px; right: -10px; border-bottom: 1px solid var(--c-ink); border-right: 1px solid var(--c-ink); }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}

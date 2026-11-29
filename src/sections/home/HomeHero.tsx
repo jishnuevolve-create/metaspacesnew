@@ -1,0 +1,76 @@
+import { motion } from 'framer-motion';
+import { Picture } from '../../components/ui/Picture';
+import { ButtonLink } from '../../components/ui/Button';
+import { DimensionRule } from '../../components/ui/DimensionRule';
+import { CONSULTATION_PATH } from '../../data/navigation';
+import { SITE } from '../../config/site';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+export const HERO_IMAGE = 'hero-living' as const;
+export const HERO_SIZES = '(min-width: 1024px) 60vw, 100vw';
+
+/**
+ * Editorial hero: headline column on the left, a near-full-height photograph
+ * bleeding off the right edge, annotated like a measured drawing.
+ * The photo is the LCP element — it renders immediately (no fade on the image itself).
+ */
+export function HomeHero() {
+  return (
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div className="grid lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        {/* Image — first on mobile, right column on desktop */}
+        <div className="relative order-1 h-[44svh] min-h-[300px] md:h-[56svh] lg:order-2 lg:h-auto">
+          <Picture image={HERO_IMAGE} alt="Warm, light-filled living room with a walnut and white TV unit designed by Metaspaces in Bangalore" sizes={HERO_SIZES} priority fill className="absolute inset-0" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-umber/40 via-transparent to-transparent lg:bg-gradient-to-r lg:from-canvas/10" />
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
+            className="absolute bottom-5 left-5 right-5 hidden items-end justify-between gap-6 text-canvas lg:flex"
+          >
+            <span className="font-mono text-label uppercase">Fig. 01 — Living room · Bangalore</span>
+            <span className="hidden font-mono text-label uppercase xl:inline">{SITE.tagline}</span>
+          </motion.div>
+        </div>
+
+        {/* Copy */}
+        <div className="order-2 flex flex-col justify-between px-[var(--gutter)] pb-12 pt-10 lg:order-1 lg:py-14 lg:pl-[max(var(--gutter),calc((100vw-88rem)/2+var(--gutter)))] lg:pr-12">
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="label-accent flex items-center gap-3">
+            <span aria-hidden className="h-px w-8 bg-accent" />
+            Premium Home Interiors · Bangalore
+          </motion.p>
+
+          <div className="my-10 lg:my-0">
+            <h1 id="hero-title" className="text-display-xl">
+              {['Designing', 'Beautiful Homes', "You'll Love", 'to Live In.'].map((line, i) => (
+                <span key={line} className="block overflow-hidden pb-[0.06em]">
+                  <motion.span
+                    data-reveal
+                    className="block"
+                    initial={{ y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.09 }}
+                  >
+                    {i === 2 ? <em className="font-medium italic text-accent-ink">{line}</em> : line}
+                  </motion.span>{' '}
+                </span>
+              ))}
+            </h1>
+            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.8, ease: EASE }} className="mt-8 max-w-[34rem] text-[17px] leading-relaxed text-muted">
+              Discover thoughtfully designed home interiors that bring together aesthetics, functionality and your everyday lifestyle. From modular kitchens to complete home interiors, we create spaces that feel uniquely yours.
+            </motion.p>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease: EASE }} className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink to={CONSULTATION_PATH} size="lg" arrow>Book Free Consultation</ButtonLink>
+              <ButtonLink to="/projects.html" size="lg" variant="outline">Explore Our Projects</ButtonLink>
+            </motion.div>
+          </div>
+
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 0.8 }} className="hidden lg:block">
+            <DimensionRule label="Design · Production · Installation — one team" />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

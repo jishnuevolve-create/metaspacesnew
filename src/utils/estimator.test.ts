@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import { calculateEstimate, completeHomeSpaces, normalizeSpaces, validateCarpetArea, type EstimatorInput } from './estimator';
+import { formatLakh } from './format';
+
+const base: EstimatorInput = { propertyType: 'apartment', configuration: '2bhk', finish: 'essential', spaces: ['kitchen'], features: [] };
+const run = (patch: Partial<EstimatorInput>) => calculateEstimate({ ...base, ...patch });
+const ok = (patch: Partial<EstimatorInput>) => {
+  const r = run(patch);
+  if (!r.ok) throw new Error('expected ok: ' + JSON.stringify(r.errors));
+  return r.result;
+};
+
+describe('validation', () => {
+  it('reports every missing selection', () => {
+    const r = calculateEstimate({ spaces: [], features: [] });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(['configuration', 'finish', 'propertyType', 'spaces']);
+  });
+  it('rejects invalid carpet areas but allows blank', () => {
+    expect(validateCarpetArea(null)).toBeUndefined();
+    expect(validateCarpetArea(0)).toBeDefined();
+    expect(validateCarpetArea(-50)).toBeDefined();
+    expect(validateCarpetArea(120.5)).toBeDefined();
+    expect(validateCarpetArea(Number.NaN)).toBeDefined();
+    expect(validateCarpetArea(99999)).toBeDefined();
+    expect(validateCarpetArea(1200)).toBeUndefined();
+  });
+  it('treats a selection made only of unavailable rooms as empty', () => {
+    const r = run({ configuration: '1bhk', spaces: ['kidsBedroom', 'additionalBedroom'] });
+    expect(r.ok).toBe(false);
+  });
+});
+
+describe('selection normalisation', () => {
+  it('removes duplicates', () => {
+    expect(normalizeSpaces(['kitchen', 'kitchen', 'living'], '2bhk')).toEqual(['kitchen', 'living']);
+  });
+  it('removes rooms bundled in Complete Home but keeps add-ons', () => {
+    expect(normalizeSpaces(['kitchen', 'completeHome', 'studyArea', 'wardrobes'], '3bhk')).toEqual(['completeHome', 'studyArea']);
+  });
+  it('drops rooms the configuration cannot have', () => {
+    expect(normalizeSpaces(['kidsBedroom', 'kitchen'], '1bhk')).toEqual(['kitchen']);
+    expect(normalizeSpaces(['additionalBedroom'], '2bhk')).toEqual([]);
+  });
+  it('adds dining and pooja to the package from 3BHK upwards', () => {
+    expect(completeHomeSpaces('2bhk')).not.toContain('dining');
+    expect(completeHomeSpaces('3bhk')).toContain('dining');
+    expect(completeHomeSpaces('1bhk')).not.toContain('kidsBedroom');
+  });
+});
+
+describe('calculation', () => {
+  it('always returns min ≤ max, rounded to ₹5,000', () => {
+    const r = ok({ spaces: ['kitchen', 'living', 'wardrobes'], features: ['premiumLighting', 'customFurniture'] });
+    expect(r.min).toBeLessThanOrEqual(r.max);
+    expect(r.min % 5000).toBe(0);
+    expect(r.max % 5000).toBe(0);
+  });
+  it('sums the four cost components', () => {
+    const r = ok({ finish: 'premium', features: ['wallPanelling'] });
+    expect(r.lines.map((l) => l.group)).toEqual(['base', 'space', 'finish', 'feature']);
+    const rawMin = r.lines.reduce((s, l) => s + l.min, 0);
+    expect(r.min).toBe(Math.floor(rawMin / 5000) * 5000);
+  });
+  it('Essential finish adds nothing; higher finishes cost more', () => {
+    const e = ok({ finish: 'essential' });
+    const p = ok({ finish: 'premium' });
+    const l = ok({ finish: 'luxury' });
+    expect(e.lines.find((x) => x.id === 'finish')!.min).toBe(0);
+    expect(p.min).toBeGreaterThan(e.min);
+    expect(l.min).toBeGreaterThan(p.min);
+  });
+  it('villas cost more than apartments for the same scope', () => {
+    expect(ok({ propertyType: 'villa' }).min).toBeGreaterThan(ok({ propertyType: 'apartment' }).min);
+  });
+  it('prices one wardrobe per bedroom', () => {
+    const two = ok({ spaces: ['wardrobes'] }).lines.find((l) => l.id === 'wardrobes')!;
+    const three = ok({ configuration: '3bhk', spaces: ['wardrobes'] }).lines.find((l) => l.id === 'wardrobes')!;
+    expect(two.quantity).toBe(2);
+    expect(three.quantity).toBe(3);
+    expect(three.min / two.min).toBeCloseTo(1.5, 5);
+  });
+  it('clamps carpet-area scaling', () => {
+    const huge = ok({ spaces: ['living'], carpetArea: 15000 });
+    const small = ok({ spaces: ['living'], carpetArea: 250 });
+    expect(huge.areaFactor).toBe(1.6);
+    expect(small.areaFactor).toBe(0.75);
+  });
+  it('ignores duplicate feature selections', () => {
+    expect(ok({ features: ['customFurniture', 'customFurniture'] }).min).toBe(ok({ features: ['customFurniture'] }).min);
+  });
+  it('does not double count Complete Home with individual rooms', () => {
+    const pkg = ok({ spaces: ['completeHome'] });
+    const pkgPlusDupes = ok({ spaces: ['completeHome', 'kitchen', 'living', 'wardrobes'] });
+    expect(pkgPlusDupes.min).toBe(pkg.min);
+    expect(pkgPlusDupes.max).toBe(pkg.max);
+  });
+  it('lands near the ranges published on metaspaces.in', () => {
+    // 2BHK Essential full home: site says ₹4L – ₹6L
+    const twoBhk = ok({ spaces: ['completeHome'] });
+    expect(twoBhk.min).toBeGreaterThanOrEqual(3_50_000);
+    expect(twoBhk.max).toBeLessThanOrEqual(7_00_000);
+    // 3BHK Premium full home: site says ₹7L – ₹12L
+    const threeBhk = ok({ configuration: '3bhk', finish: 'premium', spaces: ['completeHome'] });
+    expect(threeBhk.min).toBeGreaterThanOrEqual(6_50_000);
+    expect(threeBhk.max).toBeLessThanOrEqual(14_00_000);
+  });
+  it('builds a distribution that sums to 1 and skips zero lines', () => {
+    const r = ok({ spaces: ['kitchen', 'living'], features: ['turnkeyExecution'] });
+    const total = r.distribution.reduce((s, d) => s + d.share, 0);
+    expect(total).toBeCloseTo(1, 6);
+    expect(r.distribution.find((d) => d.id === 'finish')).toBeUndefined();
+  });
+});
+
+describe('formatting', () => {
+  it('formats lakhs and crores', () => {
+    expect(formatLakh(450000)).toBe('₹4.5 L');
+    expect(formatLakh(1_25_00_000)).toBe('₹1.25 Cr');
+    expect(formatLakh(95000)).toBe('₹95,000');
+  });
+});

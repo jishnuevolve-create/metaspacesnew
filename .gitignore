@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+.dev-leads
+.env
+.env.*
+!.env.example
+public/api/config.php
+public/api/storage/*
+!public/api/storage/.htaccess
+_research
+*.log
+.DS_Store
+
+# Testimonial videos are already in public/videos
+assets-src/*.mp4
