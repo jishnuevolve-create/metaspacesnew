@@ -5,7 +5,7 @@ import { PROJECT_CATEGORIES, projectPath, type Project } from '../data/projects'
 export function ProjectCard({ project, sizes, ratio = '4 / 3', index }: { project: Project; sizes: string; ratio?: string; index?: number }) {
   const cat = PROJECT_CATEGORIES.find((c) => c.id === project.category)?.label;
   return (
-    <Link to={projectPath(project.slug)} className="group block">
+    <Link to={projectPath(project.slug)} className="group block" data-cursor="view">
       <div className="overflow-hidden">
         <div className="transition-transform duration-[1.2s] ease-studio group-hover:scale-[1.04]">
           <Picture image={project.image} alt={`${project.title} — home interior project by Metaspaces in ${project.location}`} sizes={sizes} ratio={ratio} />

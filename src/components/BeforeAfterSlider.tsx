@@ -41,6 +41,7 @@ export function BeforeAfterSlider({ before, after, alt, label = 'Before and afte
     <figure className="m-0">
       <div
         ref={box}
+        data-cursor="drag"
         className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden"
         style={{ aspectRatio: ratio }}
         onPointerDown={onDown}

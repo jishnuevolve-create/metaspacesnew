@@ -18,6 +18,7 @@ import { FaqSection } from '../sections/FaqSection';
 import { FinalCta } from '../sections/FinalCta';
 import { CONSULTATION_PATH, ESTIMATOR_PATH } from '../data/navigation';
 import { Link } from 'react-router-dom';
+import { scrollToTarget } from '../services/smoothScroll';
 import { cn } from '../utils/cn';
 
 /** Relevant FAQs per service (indexes into FAQS). */
@@ -62,7 +63,7 @@ export default function ServicePage({ slug }: { slug: string }) {
         figure={`${s.shortName} · Bangalore`}
         actions={
           <>
-            <ButtonLink to="#enquire" size="lg" arrow onClick={(e) => { e.preventDefault(); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            <ButtonLink to="#enquire" size="lg" arrow onClick={(e) => { e.preventDefault(); const el = document.getElementById('enquire'); if (el) scrollToTarget(el, { offset: 0 }); }}>
               Get a free {s.shortName.toLowerCase().replace(/s$/, '')} quote
             </ButtonLink>
             <ButtonLink to={ESTIMATOR_PATH} size="lg" variant="outline">Estimate the cost</ButtonLink>
