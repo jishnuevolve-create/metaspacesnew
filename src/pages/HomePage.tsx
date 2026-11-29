@@ -8,7 +8,6 @@ import { BrandIntro } from '../sections/home/BrandIntro';
 import { ServicesShowcase } from '../sections/ServicesShowcase';
 import { KitchenSpotlight } from '../sections/home/KitchenSpotlight';
 import { SignatureProject } from '../sections/home/SignatureProject';
-import { BeforeAfterSection } from '../sections/BeforeAfterSection';
 import { CollectionScroller } from '../sections/home/CollectionScroller';
 import { ServicesMarquee } from '../sections/home/ServicesMarquee';
 import { ProcessModel3D } from '../sections/home/ProcessModel3D';
@@ -37,7 +36,6 @@ export default function HomePage() {
       <ServicesShowcase />
       <KitchenSpotlight />
       <SignatureProject />
-      <BeforeAfterSection />
       <CollectionScroller />
       <ProcessModel3D />
       <WhySection />
