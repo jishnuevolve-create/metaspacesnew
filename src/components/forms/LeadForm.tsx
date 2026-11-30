@@ -126,7 +126,7 @@ export function LeadForm({
             className={cn('rounded-[4px] border p-8', dark ? 'border-canvas/20 bg-canvas/5' : 'border-line bg-white/70')}
           >
             <CheckCircle2 className="h-9 w-9 text-accent" aria-hidden />
-            {ENV.previewMode ? (
+            {!ENV.formsLive ? (
               <>
                 <h3 className={cn('mt-4 text-display-sm', dark && 'text-canvas')}>Preview site — this enquiry was not sent.</h3>
                 <p className={cn('mt-3 text-[15px] leading-relaxed', dark ? 'text-canvas/75' : 'text-muted')}>

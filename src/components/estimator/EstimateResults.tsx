@@ -81,7 +81,7 @@ export function EstimateResults({ input, result, contact, onEdit, onReset, onRes
       <div role="status" className="flex flex-col gap-4 border border-line bg-sand p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-start gap-3 text-[14px]">
           <MailCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
-          {ENV.previewMode ? (
+          {!ENV.formsLive ? (
             <span><strong>Preview site:</strong> your details were not sent and no email went out. On metaspaces.in this estimate is emailed to the visitor and the lead reaches the design team.</span>
           ) : isStale ? (
             <span>You changed your selections. The estimate below is updated — the one sent to <strong>{contact.email}</strong> is your earlier version.</span>
@@ -91,7 +91,7 @@ export function EstimateResults({ input, result, contact, onEdit, onReset, onRes
             <span>Thanks, {contact.name.split(' ')[0]}. We've emailed this estimate to <strong>{contact.email}</strong>. Check your spam folder if it doesn't arrive in a few minutes.</span>
           )}
         </p>
-        {isStale && !ENV.previewMode && (
+        {isStale && ENV.formsLive && (
           <Button size="sm" variant="dark" onClick={resend} disabled={resendState === 'sending'} className="shrink-0">
             {resendState === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : 'Email me this updated estimate'}
           </Button>

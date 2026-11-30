@@ -6,6 +6,7 @@
 import { ENV } from '../config/env';
 import type { FormType, LeadFields, LeadPayload } from './leadSchema';
 import { getAttribution } from '../utils/attribution';
+import { RelayError, relayLead } from './formRelay';
 
 export class LeadSubmitError extends Error {
   constructor(message: string, public fields?: Record<string, string[] | undefined>) {
@@ -32,7 +33,17 @@ export interface SubmitLeadOptions {
  * customer copy of the estimate could not be emailed.
  */
 export async function submitLead(fields: LeadFields, opts: SubmitLeadOptions): Promise<{ id: string; emailed?: boolean; preview?: boolean }> {
-  // Static preview hosting has no server: nothing is sent, and callers say so in the UI.
+  // Static preview hosting with an email relay configured: send through FormSubmit.
+  if (ENV.previewMode && ENV.relayEmail) {
+    if (opts.honeypot) return { id: 'ignored' }; // bots get a quiet success
+    try {
+      const r = await relayLead(ENV.relayEmail, fields, opts);
+      return { id: opts.idempotencyKey, emailed: r.emailed };
+    } catch (e) {
+      throw new LeadSubmitError(e instanceof RelayError ? e.message : 'Your enquiry was not sent. Please try again.');
+    }
+  }
+  // Static preview hosting with no relay: nothing is sent, and callers say so in the UI.
   if (ENV.previewMode) {
     await new Promise((r) => setTimeout(r, 600));
     return { id: 'preview', emailed: false, preview: true };

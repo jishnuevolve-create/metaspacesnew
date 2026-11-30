@@ -48,7 +48,9 @@ export function RootLayout() {
     <MotionConfig reducedMotion="user">
       {ENV.previewMode && (
         <p className="bg-ink px-4 py-2 text-center text-[12.5px] text-canvas">
-          Preview of the new Metaspaces website. Forms don't send from this copy — visit metaspaces.in to contact us.
+          {ENV.formsLive
+            ? 'Preview of the new Metaspaces website.'
+            : "Preview of the new Metaspaces website. Forms don't send from this copy — visit metaspaces.in to contact us."}
         </p>
       )}
       <Header />
