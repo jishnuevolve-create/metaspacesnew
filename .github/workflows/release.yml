@@ -43,6 +43,17 @@ jobs:
           cd dist && zip -qr ../metaspaces-upload-to-public_html.zip . && cd ..
           unzip -l metaspaces-upload-to-public_html.zip | tail -1
 
+      # Finished site files on the `production` branch, for Hostinger's Git deployment
+      # (hPanel → Advanced → Git, branch `production`, install into public_html).
+      # Normal commits (no orphan) so Hostinger can fast-forward pull each update.
+      - name: Publish to production branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: production
+          commit_message: 'Production build for metaspaces.in'
+
       - name: Publish as the "Website upload package" release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
