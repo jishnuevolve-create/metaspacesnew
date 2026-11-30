@@ -77,7 +77,7 @@ export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
     <div className="grid gap-10 xl:grid-cols-12">
       <div className="xl:col-span-7">
         <p className="label-accent flex items-center gap-2"><Lock className="h-3.5 w-3.5" aria-hidden /> Your estimate is ready</p>
-        <h2 className="mt-4 font-display text-display-md font-medium">Where should we send your estimate?</h2>
+        <h2 className="mt-4 font-display text-display-md font-semibold">Where should we send your estimate?</h2>
         <p className="mt-3 max-w-prose text-[15px] leading-relaxed text-muted">
           Share your details to see your {cfg} estimate. We'll also email you the full room-by-room breakdown, and a Metaspaces designer can walk you through it.
         </p>

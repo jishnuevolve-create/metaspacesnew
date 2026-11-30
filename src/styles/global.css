@@ -16,7 +16,7 @@
     overflow-x: hidden;
   }
   h1, h2, h3 {
-    @apply font-display font-medium text-ink;
+    @apply font-display font-semibold text-ink;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -56,9 +56,9 @@ html.lenis, html.lenis body { height: auto; }
 
   /* Architect's drawing label — the site's signature annotation style */
   .label {
-    @apply font-mono text-label uppercase text-muted;
+    @apply font-mono text-label font-bold uppercase text-muted;
   }
-  .label-accent { @apply font-mono text-label uppercase text-accent-ink; }
+  .label-accent { @apply font-mono text-label font-bold uppercase text-accent-ink; }
 
   .rule { border-top: 1px solid var(--c-line); }
 

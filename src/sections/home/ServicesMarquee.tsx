@@ -20,7 +20,7 @@ export function ServicesMarquee() {
           <Link
             to={it.to}
             tabIndex={copy === 1 ? -1 : undefined}
-            className="whitespace-nowrap px-7 font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.4rem)] italic text-canvas/90 transition-colors hover:text-accent-soft"
+            className="whitespace-nowrap px-7 font-display text-[clamp(1.4rem,1rem+1.3vw,2.2rem)] font-semibold text-canvas/90 transition-colors hover:text-accent-soft"
           >
             {it.label}
           </Link>

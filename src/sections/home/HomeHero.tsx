@@ -73,7 +73,7 @@ export function HomeHero() {
                     animate={{ y: 0 }}
                     transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.09 }}
                   >
-                    {i === 2 ? <em className="font-medium italic text-accent-ink">{line}</em> : line}
+                    {i === 2 ? <em className="not-italic text-accent-ink">{line}</em> : line}
                   </motion.span>{' '}
                 </span>
               ))}
@@ -81,7 +81,7 @@ export function HomeHero() {
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.8, ease: EASE }} className="mt-8 max-w-[34rem] text-[17px] leading-relaxed text-muted">
               Discover thoughtfully designed home interiors that bring together aesthetics, functionality and your everyday lifestyle. From modular kitchens to complete home interiors, we create spaces that feel uniquely yours.
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease: EASE }} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease: EASE }} className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink to={CONSULTATION_PATH} size="lg" arrow>Book Free Consultation</ButtonLink>
               <ButtonLink to="/projects.html" size="lg" variant="outline">Explore Our Projects</ButtonLink>
             </motion.div>

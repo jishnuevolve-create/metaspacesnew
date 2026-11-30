@@ -17,16 +17,18 @@ export default {
         line: 'var(--c-line)',
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        // Rounded type system (client request): Quicksand headings, Nunito for everything else.
+        display: ['Quicksand', 'Nunito', 'system-ui', 'sans-serif'],
+        sans: ['Nunito', 'system-ui', 'sans-serif'],
+        // "mono" is the small uppercase label style; kept rounded to match.
+        mono: ['Nunito', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(3rem, 2rem + 5vw, 6.75rem)', { lineHeight: '0.95', letterSpacing: '-0.02em' }],
-        'display-lg': ['clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem)', { lineHeight: '1', letterSpacing: '-0.015em' }],
-        'display-md': ['clamp(2rem, 1.5rem + 2vw, 3.25rem)', { lineHeight: '1.05', letterSpacing: '-0.01em' }],
-        'display-sm': ['clamp(1.5rem, 1.25rem + 1vw, 2rem)', { lineHeight: '1.15' }],
-        label: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.14em' }],
+        'display-xl': ['clamp(2.6rem, 1.7rem + 4.2vw, 5.5rem)', { lineHeight: '1.02', letterSpacing: '-0.025em' }],
+        'display-lg': ['clamp(2.2rem, 1.6rem + 2.7vw, 4rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        'display-md': ['clamp(1.8rem, 1.4rem + 1.7vw, 2.8rem)', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
+        'display-sm': ['clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        label: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.12em' }],
       },
       maxWidth: { prose: '62ch', shell: '88rem' },
       transitionTimingFunction: { studio: 'cubic-bezier(0.22, 1, 0.36, 1)' },

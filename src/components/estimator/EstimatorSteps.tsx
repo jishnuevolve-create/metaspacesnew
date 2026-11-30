@@ -34,7 +34,7 @@ export function StepError({ id, message }: { id: string; message?: string }) {
 function Legend({ title, hint }: { title: string; hint?: string }) {
   return (
     <legend className="mb-8">
-      <span className="block font-display text-display-md font-medium">{title}</span>
+      <span className="block font-display text-display-md font-semibold">{title}</span>
       {hint && <span className="mt-3 block max-w-prose text-[15px] text-muted">{hint}</span>}
     </legend>
   );
