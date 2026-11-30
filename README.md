@@ -16,6 +16,7 @@ npm run images       # only when photos in assets-src/ change → public/images/
 ```
 
 Deployment to Hostinger: see **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+Making changes with Claude (for the Metaspaces team): see **[docs/HANDOVER.md](docs/HANDOVER.md)**.
 Content audit, URL map and what the client must confirm: **[docs/CONTENT-INVENTORY.md](docs/CONTENT-INVENTORY.md)**.
 
 ## How it is built
