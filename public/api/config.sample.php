@@ -5,8 +5,9 @@
  * (same keys) to override any value — it is excluded from the repository.
  */
 return [
-    // Where enquiry notifications are emailed.
-    'notify_email' => 'crm@metaspaces.in',
+    // Where new enquiries and estimator leads are emailed (every form on the site).
+    // Several addresses: separate with commas, e.g. 'seasun.public@gmail.com, crm@metaspaces.in'.
+    'notify_email' => 'seasun.public@gmail.com',
     // Must be a mailbox on your own domain for good deliverability on Hostinger.
     'mail_from' => 'Metaspaces Website <no-reply@metaspaces.in>',
     // Sites allowed to post to this endpoint (scheme + host, no trailing slash).

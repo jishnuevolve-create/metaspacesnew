@@ -29,7 +29,8 @@ hPanel → **Files → File Manager → public_html** → select all → **Compr
 
 1. In File Manager, copy `public_html/api/config.sample.php` to **`public_html/api/config.php`**.
 2. Edit `config.php`:
-   * `notify_email` — where enquiries are emailed (default `crm@metaspaces.in`).
+   * `notify_email` — where enquiries and estimator leads are emailed (default `seasun.public@gmail.com`;
+     separate several addresses with commas).
    * `mail_from` — must be an address **on metaspaces.in** (create `no-reply@metaspaces.in` in hPanel → Emails) or
      Hostinger may reject the message.
    * `ip_salt` — any long random string.
