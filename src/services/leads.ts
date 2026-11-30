@@ -33,11 +33,11 @@ export interface SubmitLeadOptions {
  * customer copy of the estimate could not be emailed.
  */
 export async function submitLead(fields: LeadFields, opts: SubmitLeadOptions): Promise<{ id: string; emailed?: boolean; preview?: boolean }> {
-  // Static preview hosting with an email relay configured: send through FormSubmit.
-  if (ENV.previewMode && ENV.relayEmail) {
+  // Static preview hosting with an email relay configured: send through Web3Forms.
+  if (ENV.previewMode && ENV.web3formsKey) {
     if (opts.honeypot) return { id: 'ignored' }; // bots get a quiet success
     try {
-      const r = await relayLead(ENV.relayEmail, fields, opts);
+      const r = await relayLead(ENV.web3formsKey, fields, opts);
       return { id: opts.idempotencyKey, emailed: r.emailed };
     } catch (e) {
       throw new LeadSubmitError(e instanceof RelayError ? e.message : 'Your enquiry was not sent. Please try again.');

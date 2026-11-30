@@ -11,25 +11,25 @@ const read = (key: string) => {
 };
 
 const previewMode = read('VITE_PREVIEW_MODE') === 'true';
-const relayEmail = read('VITE_PREVIEW_RELAY_EMAIL');
+const web3formsKey = read('VITE_WEB3FORMS_KEY');
 
 export const ENV = {
   /** True when enquiries really reach an inbox (server endpoint, or relay on a preview). */
-  formsLive: !previewMode || !!relayEmail,
+  formsLive: !previewMode || !!web3formsKey,
   gtmId: read('VITE_GTM_ID'),
   ga4Id: read('VITE_GA4_ID'),
   metaPixelId: read('VITE_META_PIXEL_ID'),
   leadEndpoint: read('VITE_LEAD_ENDPOINT') ?? asset('/api/lead.php'),
   /**
    * Static preview hosting with no PHP (e.g. GitHub Pages). Without a relay, forms
-   * are not sent and the UI says so; with VITE_PREVIEW_RELAY_EMAIL they go via FormSubmit.
+   * are not sent and the UI says so; with VITE_WEB3FORMS_KEY they go via Web3Forms.
    */
   previewMode,
   /**
-   * Preview builds only: inbox that receives enquiries through the FormSubmit relay
-   * (see services/formRelay.ts). Public by nature — it appears in the site code.
+   * Preview builds only: Web3Forms access key that emails enquiries to its inbox
+   * (see services/formRelay.ts). Public by design — it can only send to that inbox.
    */
-  relayEmail,
+  web3formsKey,
   /** Keep a preview copy out of search engines (duplicate of metaspaces.in). */
   noindex: read('VITE_NOINDEX') === 'true',
 } as const;
