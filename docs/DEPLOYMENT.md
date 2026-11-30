@@ -14,6 +14,10 @@ npm run build                     # output in dist/
 `dist/` contains: one `.html` file per page (same names as the old site), `projects/*.html`, `404.html`,
 `assets/` (hashed JS/CSS), `images/`, `videos/`, `api/lead.php`, `.htaccess`, `robots.txt`, `sitemap.xml`.
 
+**Or skip building:** every push to `main` makes GitHub build this for you. Download
+`metaspaces-upload-to-public_html.zip` from https://github.com/jishnuevolve-create/metaspacesnew/releases/latest
+(already packaged for `public_html`).
+
 ## 2. Back up the current site
 
 hPanel → **Files → File Manager → public_html** → select all → **Compress** → download the zip.

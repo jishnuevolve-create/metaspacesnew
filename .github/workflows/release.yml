@@ -1,0 +1,59 @@
+# Builds the PRODUCTION site for metaspaces.in (Hostinger) on every push to main and
+# publishes it as a ready-to-upload ZIP on the repository's Releases page:
+#   https://github.com/jishnuevolve-create/metaspacesnew/releases/latest
+# Download metaspaces-upload-to-public_html.zip and extract it into public_html
+# (see docs/DEPLOYMENT.md). This is separate from the GitHub Pages preview build.
+name: Build Hostinger upload ZIP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Build production site (metaspaces.in)
+        run: npm run build
+        env:
+          VITE_SITE_URL: https://metaspaces.in
+
+      - name: Package for public_html
+        run: |
+          rm -f dist/.nojekyll
+          cd dist && zip -qr ../metaspaces-upload-to-public_html.zip . && cd ..
+          unzip -l metaspaces-upload-to-public_html.zip | tail -1
+
+      - name: Publish as the "Website upload package" release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete website-upload --cleanup-tag --yes || true
+          gh release create website-upload metaspaces-upload-to-public_html.zip \
+            --target "${{ github.sha }}" \
+            --latest \
+            --title "Website upload package (metaspaces.in)" \
+            --notes "Production build of commit ${{ github.sha }}.
+
+          Download **metaspaces-upload-to-public_html.zip** below, then in Hostinger hPanel → File Manager → public_html: upload it, **Extract** into public_html itself, and delete the ZIP. Full steps: docs/DEPLOYMENT.md.
+
+          Enquiries and estimator leads email seasun.public@gmail.com via api/lead.php."
