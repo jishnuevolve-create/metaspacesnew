@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { Check } from 'lucide-react';
-import { Picture } from '../ui/Picture';
-import type { ImageKey } from '../../data/images';
 import { cn } from '../../utils/cn';
+import type { IconType } from './EstimatorIcons';
 
 interface ChoiceCardProps {
   type: 'radio' | 'checkbox';
@@ -12,50 +11,61 @@ interface ChoiceCardProps {
   onChange: () => void;
   title: string;
   description?: ReactNode;
-  image?: ImageKey;
+  icon: IconType;
   disabled?: boolean;
   badge?: string;
   meta?: ReactNode;
-  compact?: boolean;
+  /** lg: big centred option (property, finish). md: compact row (spaces, extras). */
+  size?: 'lg' | 'md';
 }
 
 /**
- * Visual selection card built on a real (visually hidden) radio/checkbox input,
- * so keyboard and screen-reader behaviour is native.
+ * Selection card built on a real (visually hidden) radio/checkbox input, so keyboard
+ * and screen-reader behaviour is native. A clear line icon tells the option at a glance.
  */
-export function ChoiceCard({ type, name, value, checked, onChange, title, description, image, disabled, badge, meta, compact }: ChoiceCardProps) {
+export function ChoiceCard({ type, name, value, checked, onChange, title, description, icon: Icon, disabled, badge, meta, size = 'md' }: ChoiceCardProps) {
+  const lg = size === 'lg';
   return (
     <label
       className={cn(
-        'group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[4px] border bg-white/60 transition-[border-color,box-shadow,background-color] duration-300',
-        checked ? 'border-ink bg-white shadow-lift' : 'border-line hover:border-ink/40',
-        disabled && 'cursor-not-allowed opacity-50 hover:border-line',
+        'group relative flex h-full cursor-pointer rounded-[6px] border bg-white/70 transition-[border-color,box-shadow,background-color,transform] duration-300',
+        lg ? 'flex-col p-6' : 'items-start gap-4 p-4',
+        checked ? 'border-ink bg-white shadow-lift' : 'border-line hover:-translate-y-0.5 hover:border-ink/40 hover:bg-white',
+        disabled && 'cursor-not-allowed opacity-45 hover:translate-y-0 hover:border-line hover:bg-white/70',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
       )}
     >
       <input type={type} name={name} value={value} checked={checked} disabled={disabled} onChange={onChange} className="sr-only" />
-      {image && (
-        <div className="relative">
-          <Picture image={image} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw" ratio={compact ? '16 / 10' : '4 / 3'} imgClassName={cn('transition-transform duration-700 ease-studio', !disabled && 'group-hover:scale-105')} />
-          {badge && <span className="absolute left-3 top-3 bg-canvas px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em]">{badge}</span>}
-        </div>
-      )}
-      <span className={cn('flex flex-1 flex-col gap-1.5', compact ? 'p-4' : 'p-5')}>
-        <span className="flex items-start justify-between gap-3">
-          <span className={cn('font-semibold leading-snug', compact ? 'text-[15px]' : 'text-[17px]')}>{title}</span>
-          <span
-            aria-hidden
-            className={cn(
-              'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors',
-              type === 'radio' ? 'rounded-full' : 'rounded-[3px]',
-              checked ? 'border-accent bg-accent text-white' : 'border-ink/30 bg-white',
-            )}
-          >
-            {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-          </span>
-        </span>
-        {description && <span className="text-[13.5px] leading-snug text-muted">{description}</span>}
-        {meta && <span className="mt-auto pt-2">{meta}</span>}
+
+      {/* Icon tile */}
+      <span
+        aria-hidden
+        className={cn(
+          'flex shrink-0 items-center justify-center rounded-[6px] transition-colors duration-300',
+          lg ? 'h-16 w-16' : 'h-11 w-11',
+          checked ? 'bg-accent text-white' : 'bg-sand text-accent-ink group-hover:bg-accent-soft',
+        )}
+      >
+        <Icon className={lg ? 'h-8 w-8' : 'h-[22px] w-[22px]'} strokeWidth={1.5} />
+      </span>
+
+      {/* Selection mark */}
+      <span
+        aria-hidden
+        className={cn(
+          'absolute right-4 top-4 flex h-5 w-5 items-center justify-center border transition-colors',
+          type === 'radio' ? 'rounded-full' : 'rounded-[3px]',
+          checked ? 'border-accent bg-accent text-white' : 'border-ink/25 bg-white',
+        )}
+      >
+        {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+      </span>
+
+      <span className={cn('flex flex-1 flex-col', lg ? 'mt-5 gap-2' : 'min-w-0 gap-1 pr-6')}>
+        {badge && <span className="w-fit bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-canvas">{badge}</span>}
+        <span className={cn('font-semibold leading-snug', lg ? 'text-[19px]' : 'text-[15px]')}>{title}</span>
+        {description && <span className={cn('leading-snug text-muted', lg ? 'text-[14px]' : 'text-[13px]')}>{description}</span>}
+        {meta && <span className="mt-auto pt-3">{meta}</span>}
       </span>
     </label>
   );

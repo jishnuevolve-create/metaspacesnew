@@ -27,7 +27,6 @@ export type FeatureId = 'customFurniture' | 'premiumLighting' | 'additionalStora
 export interface SpaceRule {
   label: string;
   description: string;
-  image: string;
   /** Cost per unit at Essential finish. Ignored for completeHome. */
   range: Range;
   /** How many units this config needs: fixed 1, one per bedroom, or bedrooms beyond the first two. */
@@ -81,18 +80,18 @@ export const PRICING = {
   } satisfies Record<FinishId, { label: string; multiplier: number; description: string }>,
 
   spaces: {
-    kitchen: { label: 'Modular Kitchen', description: 'Base, wall and tall units with countertop', image: 'kitchen-sage-lshape', range: [150000, 220000], quantity: 'one', scalesWithKitchen: true },
-    living: { label: 'Living Room', description: 'Seating wall, shelving and decor joinery', image: 'living-tv-wall', range: [40000, 80000], quantity: 'one', scalesWithArea: true },
-    masterBedroom: { label: 'Master Bedroom', description: 'Bed back panel, side units and dresser', image: 'hero-bedroom-walnut', range: [30000, 55000], quantity: 'one' },
-    kidsBedroom: { label: "Kids' Bedroom", description: 'Bed, study nook and playful storage', image: 'project-08', range: [25000, 45000], quantity: 'one', minBedrooms: 2 },
-    additionalBedroom: { label: 'Additional Bedroom', description: 'Per extra bedroom beyond the first two', image: 'bedroom-quilted', range: [22000, 40000], quantity: 'extraBedrooms', minBedrooms: 3 },
-    wardrobes: { label: 'Wardrobes', description: 'One wardrobe per bedroom, sliding or hinged', image: 'wardrobe-sliding-chevron', range: [45000, 70000], quantity: 'perBedroom' },
-    tvUnit: { label: 'TV Unit', description: 'Wall or floor unit with storage', image: 'project-09', range: [25000, 50000], quantity: 'one' },
-    falseCeiling: { label: 'False Ceiling', description: 'Gypsum ceiling with cove lighting', image: 'ceiling-chandelier-living', range: [25000, 55000], quantity: 'one', scalesWithArea: true },
-    poojaUnit: { label: 'Pooja Unit', description: 'Wall-mounted or standalone mandir', image: 'project-06', range: [20000, 45000], quantity: 'one' },
-    studyArea: { label: 'Study Area', description: 'Desk, shelving and cable management', image: 'project-03', range: [20000, 40000], quantity: 'one' },
-    dining: { label: 'Dining Area', description: 'Crockery unit and dining wall', image: 'project-07', range: [20000, 45000], quantity: 'one' },
-    completeHome: { label: 'Complete Home Interiors', description: 'Every core room for your configuration, planned as one home', image: 'home-living-dining', range: [0, 0], quantity: 'one' },
+    kitchen: { label: 'Modular Kitchen', description: 'Base, wall and tall units with countertop', range: [150000, 220000], quantity: 'one', scalesWithKitchen: true },
+    living: { label: 'Living Room', description: 'Seating wall, shelving and decor joinery', range: [40000, 80000], quantity: 'one', scalesWithArea: true },
+    masterBedroom: { label: 'Master Bedroom', description: 'Bed back panel, side units and dresser', range: [30000, 55000], quantity: 'one' },
+    kidsBedroom: { label: "Kids' Bedroom", description: 'Bed, study nook and playful storage', range: [25000, 45000], quantity: 'one', minBedrooms: 2 },
+    additionalBedroom: { label: 'Additional Bedroom', description: 'Per extra bedroom beyond the first two', range: [22000, 40000], quantity: 'extraBedrooms', minBedrooms: 3 },
+    wardrobes: { label: 'Wardrobes', description: 'One wardrobe per bedroom, sliding or hinged', range: [45000, 70000], quantity: 'perBedroom' },
+    tvUnit: { label: 'TV Unit', description: 'Wall or floor unit with storage', range: [25000, 50000], quantity: 'one' },
+    falseCeiling: { label: 'False Ceiling', description: 'Gypsum ceiling with cove lighting', range: [25000, 55000], quantity: 'one', scalesWithArea: true },
+    poojaUnit: { label: 'Pooja Unit', description: 'Wall-mounted or standalone mandir', range: [20000, 45000], quantity: 'one' },
+    studyArea: { label: 'Study Area', description: 'Desk, shelving and cable management', range: [20000, 40000], quantity: 'one' },
+    dining: { label: 'Dining Area', description: 'Crockery unit and dining wall', range: [20000, 45000], quantity: 'one' },
+    completeHome: { label: 'Complete Home Interiors', description: 'Every core room for your configuration, planned as one home', range: [0, 0], quantity: 'one' },
   } satisfies Record<SpaceId, SpaceRule>,
 
   /**

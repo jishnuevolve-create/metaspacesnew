@@ -12,7 +12,7 @@ import { CollectionScroller } from '../sections/home/CollectionScroller';
 import { ServicesMarquee } from '../sections/home/ServicesMarquee';
 import { ProcessModel3D } from '../sections/home/ProcessModel3D';
 import { WhySection } from '../sections/WhySection';
-import { EstimatorTeaser } from '../sections/EstimatorTeaser';
+import { CostGuide } from '../sections/home/CostGuide';
 import { TestimonialsSection } from '../sections/TestimonialsSection';
 import { LocationsSection } from '../sections/LocationsSection';
 import { FaqSection } from '../sections/FaqSection';
@@ -39,7 +39,7 @@ export default function HomePage() {
       <CollectionScroller />
       <ProcessModel3D />
       <WhySection />
-      <EstimatorTeaser />
+      <CostGuide />
       <TestimonialsSection />
       <LocationsSection />
       <FaqSection faqs={FAQS.slice(0, 8)} />
