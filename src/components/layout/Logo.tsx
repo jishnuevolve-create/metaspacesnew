@@ -12,7 +12,7 @@ export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; cl
         width={width}
         height={height}
         alt="Metaspaces — Innovative Interior for Inspired Lives"
-        className="h-9 w-auto md:h-10"
+        className="h-11 w-auto md:h-[3.25rem]"
         decoding="async"
       />
     </Link>
