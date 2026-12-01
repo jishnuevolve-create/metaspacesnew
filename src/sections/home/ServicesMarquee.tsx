@@ -20,17 +20,17 @@ export function ServicesMarquee() {
           <Link
             to={it.to}
             tabIndex={copy === 1 ? -1 : undefined}
-            className="whitespace-nowrap px-7 font-display text-[clamp(1.4rem,1rem+1.3vw,2.2rem)] font-semibold text-canvas/90 transition-colors hover:text-accent-soft"
+            className="whitespace-nowrap px-8 font-display text-[clamp(0.75rem,0.68rem+0.3vw,0.95rem)] font-medium uppercase tracking-[0.28em] text-canvas/80 transition-colors duration-300 hover:text-accent-soft md:px-10"
           >
             {it.label}
           </Link>
-          <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-accent" />
+          <span aria-hidden className="h-1 w-1 rotate-45 bg-accent/80" />
         </li>
       ))}
     </ul>
   );
   return (
-    <section aria-label="Our services" className="marquee overflow-hidden border-y border-umber bg-umber py-5">
+    <section aria-label="Our services" className="marquee overflow-hidden border-y border-canvas/10 bg-umber py-3.5 md:py-4">
       <div className="marquee-track flex w-max">
         {row(0)}
         {row(1)}
